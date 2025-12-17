@@ -1,0 +1,70 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1><%= @release.title %></h1>
+    <p class="text-muted"><%= @release.description %></p>
+  </div>
+  <div>
+    <%= link_to "Edit Release", edit_release_path(@release), class: "btn btn-secondary me-2" %>
+    <%= link_to "Back", releases_path, class: "btn btn-outline-secondary" %>
+  </div>
+</div>
+
+<div class="mb-4">
+  <h3>Pull Requests</h3>
+  <%= link_to "Add a new Pull Request", new_release_pull_request_path(@release), class: "btn btn-sm btn-primary mb-3" %>
+
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Commits</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @pull_requests.each do |pr| %>
+        <tr>
+          <td><%= pr.title %></td>
+          <td><%= simple_format(truncate(pr.description, length: 100)) %></td>
+          <td><%= simple_format(truncate(pr.commits, length: 100)) %></td>
+          <td>
+            <%= link_to "Edit", edit_release_pull_request_path(@release, pr), class: "btn btn-sm btn-secondary" %>
+            <%= link_to "Delete", release_pull_request_path(@release, pr), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<div class="mb-4">
+  <h3>Generated Notes</h3>
+  <%= button_to "Generate notes (AI)", generate_notes_release_path(@release), method: :post, class: "btn btn-success mb-3" %>
+
+  <div class="row">
+    <div class="col-md-6">
+      <h4>Development Team</h4>
+      <div class="card">
+        <div class="card-body">
+          <%= @release.dev_notes.present? ? simple_format(@release.dev_notes) : content_tag(:p, "Not generated yet.") %>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <h4>Customers</h4>
+      <div class="card">
+        <div class="card-body">
+          <%= @release.client_notes.present? ? simple_format(@release.client_notes) : content_tag(:p, "Not generated yet.") %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mb-3">
+  <p>
+    Do you want to update the examples used by the AI?
+    <%= link_to "View Release Notes examples", release_note_examples_path %>
+  </p>
+</div>

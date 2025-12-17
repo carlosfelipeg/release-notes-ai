@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  release: one
+  title: MyString
+  description: MyText
+  commits: MyText
+
+two:
+  release: two
+  title: MyString
+  description: MyText
+  commits: MyText

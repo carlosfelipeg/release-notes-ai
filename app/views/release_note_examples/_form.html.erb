@@ -1,0 +1,30 @@
+<%= form_with(model: @example, local: true) do |form| %>
+  <% if @example.errors.any? %>
+    <div class="alert alert-danger">
+      <h4>There are errors:</h4>
+      <ul>
+        <% @example.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :title, "Title", class: "form-label" %>
+    <%= form.text_field :title, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :kind, "Kind", class: "form-label" %>
+    <%= form.select :kind, [["Dev team", "dev"], ["Customers", "customer"]],
+                    {}, class: "form-select" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :content, "Example Content", class: "form-label" %>
+    <%= form.text_area :content, rows: 8, class: "form-control" %>
+  </div>
+
+  <%= form.submit class: "btn btn-primary" %>
+<% end %>
