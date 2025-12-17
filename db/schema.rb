@@ -36,7 +36,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_12_17_033950) do
     t.string "title"
     t.text "description"
     t.text "dev_notes"
-    t.text "client_notes"
+    t.text "customer_notes"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end

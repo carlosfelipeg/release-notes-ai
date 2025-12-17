@@ -55,7 +55,7 @@
       <h4>Customers</h4>
       <div class="card">
         <div class="card-body">
-          <%= @release.client_notes.present? ? simple_format(@release.client_notes) : content_tag(:p, "Not generated yet.") %>
+          <%= @release.customer_notes.present? ? simple_format(@release.customer_notes) : content_tag(:p, "Not generated yet.") %>
         </div>
       </div>
     </div>

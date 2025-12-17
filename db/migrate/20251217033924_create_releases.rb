@@ -4,7 +4,7 @@ class CreateReleases < ActiveRecord::Migration[7.0]
       t.string :title
       t.text :description
       t.text :dev_notes
-      t.text :client_notes
+      t.text :customer_notes
 
       t.timestamps
     end

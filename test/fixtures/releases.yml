@@ -4,10 +4,10 @@ one:
   title: MyString
   description: MyText
   dev_notes: MyText
-  client_notes: MyText
+  customer_notes: MyText
 
 two:
   title: MyString
   description: MyText
   dev_notes: MyText
-  client_notes: MyText
+  customer_notes: MyText

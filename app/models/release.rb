@@ -3,7 +3,7 @@ class Release < ApplicationRecord
 
   validates :title, presence: true
 
-  def generate_notes_from_ai!(dev_example:, client_example:)
+  def generate_notes_from_ai!(dev_example:, customer_example:)
     pr_summaries = pull_requests.map do |pr|
       {
         title: pr.title,
@@ -27,7 +27,7 @@ class Release < ApplicationRecord
       - **Follow-up Tasks**: Identify known issues, pending work, or required monitoring
       - **Testing**: Summarize test coverage, quality assurance measures, and validation steps
 
-      ### For Client-Facing Notes:
+      ### For customer-Facing Notes:
       - **Business Value**: Focus on user benefits, new features, and improvements
       - **User Impact**: Explain how changes enhance user experience or solve problems
       - **Accessibility**: Use plain language, avoiding jargon and technical terms
@@ -58,12 +58,12 @@ class Release < ApplicationRecord
       ### Previous Development Notes Example:
       #{dev_example&.content || "_No previous example available_"}
 
-      ### Previous Client Notes Example:
-      #{client_example&.content || "_No previous example available_"}
+      ### Previous Customer Notes Example:
+      #{customer_example&.content || "_No previous example available_"}
 
       ---
 
-      Please analyze the pull requests above and generate both development and client-facing release notes following the guidelines in your role description.
+      Please analyze the pull requests above and generate both development and customer-facing release notes following the guidelines in your role description.
     MARKDOWN
 
     response_schema = {
@@ -73,12 +73,12 @@ class Release < ApplicationRecord
           type: "string",
           description: "Comprehensive release notes for the development team in markdown format, including technical details, architecture changes, risks, dependencies, and follow-up tasks"
         },
-        client_notes: {
+        customer_notes: {
           type: "string",
           description: "User-friendly release notes for customers in markdown format, focusing on benefits, improvements, and user impact without technical jargon"
         }
       },
-      required: [ "dev_notes", "client_notes" ],
+      required: [ "dev_notes", "customer_notes" ],
       additionalProperties: false
     }
 
@@ -105,7 +105,7 @@ class Release < ApplicationRecord
     json = JSON.parse(content)
 
     self.dev_notes = json["dev_notes"]
-    self.client_notes = json["client_notes"]
+    self.customer_notes = json["customer_notes"]
     save!
   end
 end

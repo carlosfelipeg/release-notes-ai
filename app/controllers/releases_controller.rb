@@ -41,10 +41,10 @@ class ReleasesController < ApplicationController
 
   def generate_notes
     dev_example = ReleaseNoteExample.where(kind: "dev").order(created_at: :desc).first
-    client_example = ReleaseNoteExample.where(kind: "client").order(created_at: :desc).first
+    customer_example = ReleaseNoteExample.where(kind: "customer").order(created_at: :desc).first
 
     begin
-      @release.generate_notes_from_ai!(dev_example: dev_example, client_example: client_example)
+      @release.generate_notes_from_ai!(dev_example: dev_example, customer_example: customer_example)
       redirect_to @release, notice: "Notes generated successfully."
     rescue => e
       redirect_to @release, alert: "Error generating notes: #{e.message}"
