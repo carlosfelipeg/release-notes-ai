@@ -24,7 +24,7 @@
         <td><%= simple_format(truncate(example.content, length: 100)) %></td>
         <td>
           <%= link_to "Edit", edit_release_note_example_path(example), class: "btn btn-sm btn-secondary" %>
-          <%= link_to "Delete", release_note_example_path(example), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
+          <%= button_to "Delete", release_note_example_path(example), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
         </td>
       </tr>
     <% end %>

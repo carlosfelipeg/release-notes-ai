@@ -20,7 +20,7 @@
         <td><%= l(release.created_at, format: :short) %></td>
         <td>
           <%= link_to "Edit", edit_release_path(release), class: "btn btn-sm btn-secondary" %>
-          <%= link_to "Delete", release, method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
+          <%= button_to "Delete", release, method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
         </td>
       </tr>
     <% end %>

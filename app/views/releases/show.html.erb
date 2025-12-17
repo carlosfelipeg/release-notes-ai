@@ -30,7 +30,7 @@
           <td><%= simple_format(truncate(pr.commits, length: 100)) %></td>
           <td>
             <%= link_to "Edit", edit_release_pull_request_path(@release, pr), class: "btn btn-sm btn-secondary" %>
-            <%= link_to "Delete", release_pull_request_path(@release, pr), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
+            <%= button_to "Delete", release_pull_request_path(@release, pr), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-danger" %>
           </td>
         </tr>
       <% end %>
